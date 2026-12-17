@@ -1,0 +1,165 @@
+table_name,column_name,data_type,description,business_caveat
+travel_projects,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+travel_projects,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+travel_projects,visa_file_reference,text,Référence synthétique du dossier visa au format métier.,Un seul visa file par TravelProject dans ce pack synthétique.
+travel_projects,applicant_uid,text,Identifiant synthétique du demandeur.,Ne permet pas d’analyser plusieurs dossiers réels d’un même demandeur.
+travel_projects,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+travel_projects,country_code,text,Code pays de l’instance opérationnelle.,Moins granulaire que center_code ; à utiliser pour vues macro.
+travel_projects,city,text,Ville principale associée au dossier.,"Champ contextuel, pas forcément unique par centre."
+travel_projects,booking_ts,datetime,Horodatage de création / réservation du dossier.,Horodatage utile pour reconstruire le parcours ; fuseau déjà normalisé dans le pack.
+travel_projects,booking_channel,text,Canal de création / réservation du dossier.,"Le libellé reflète le canal d’entrée, pas toute l’histoire du parcours."
+travel_projects,appointment_ts,datetime,Horodatage du rendez-vous associé.,Peut être vide ou historisé différemment selon les vraies sources ; ici simplifié.
+travel_projects,visa_type,text,Type de visa synthétique associé au dossier ou à l’événement.,Taxonomie simplifiée pour le test.
+travel_projects,service_primary,text,Service ou package principal sélectionné.,N’exclut pas des options additionnelles vendues plus tard.
+travel_projects,group_size,integer,Taille du groupe de demande liée au dossier ou au rendez-vous.,Une taille >1 ne signifie pas forcément une décision CRM commune à tout le groupe.
+travel_projects,partner_account_id,text,"Identifiant du compte partenaire / apporteur, si applicable.",Présence partielle selon le canal et le modèle commercial.
+travel_projects,language_preferred,text,Langue préférée connue pour le dossier.,Manquant pour certaines lignes par design.
+travel_projects,optin_email,boolean,"Consentement e-mail marketing / service (1 = oui, 0 = non).",Binaire dans le pack ; ne porte pas le détail juridique ni la date de recueil du consentement.
+travel_projects,optin_sms,boolean,"Consentement SMS marketing / service (1 = oui, 0 = non).",Binaire dans le pack ; ne porte pas le détail juridique ni la date de recueil du consentement.
+travel_projects,optin_whatsapp,boolean,"Consentement WhatsApp (1 = oui, 0 = non).",Couverture volontairement plus limitée selon les cas ; utile pour raisonner reachabilité omnicanale.
+travel_projects,application_tracking_optin,boolean,"Consentement au suivi du dossier / notifications de tracking (1 = oui, 0 = non).",Le consentement au tracking n’est pas équivalent à un consentement marketing complet.
+travel_projects,distance_km_est,integer,Distance estimée entre le demandeur et le centre.,"Estimation synthétique, utile pour des hypothèses opérationnelles seulement."
+travel_projects,mobility_constraint_flag,boolean,Indique une contrainte de mobilité signalée.,Signal binaire simplifié ; le niveau de contrainte n’est pas détaillé.
+travel_projects,delivery_eligibility_flag,boolean,Indique l’éligibilité au service de livraison / retour.,Ne préjuge pas de la vente effective du service.
+travel_projects,service_summary_edit_issue_flag,boolean,Indique un problème sur l’édition/récapitulatif du service.,Signal binaire utile pour relier friction produit et contacts entrants.
+travel_projects,group_flow_issue_flag,boolean,Indique un problème détecté sur le parcours groupe.,Faible fréquence mais impact potentiel élevé sur l’expérience.
+travel_projects,diamond_selection_bug_flag,boolean,Indique un bug de sélection Diamond sur le parcours.,Signal technique intentionnellement rare.
+travel_projects,contact_identity_confidence,text,Niveau de confiance de rapprochement identité/contact entre canaux.,Important pour raisonner sur le risque de jointure et le ciblage CRM.
+travel_projects,travel_project_owner_agent_id,text,Identifiant de l’agent propriétaire du dossier.,Souvent vide dans ce pack ; ne pas en déduire une absence de propriétaire réel.
+travel_projects,dedicated_agent_id,text,"Identifiant de l’agent dédié au dossier, si applicable.",Souvent vide ; utile surtout pour logique de continuité / premium.
+travel_projects,payment_window_deadline_ts,datetime,Horodatage limite de la fenêtre de paiement.,Bon repère pour les activations type paiement J+3.
+travel_projects,synthetic_phone,text,Numéro de téléphone synthétique du demandeur.,Métier = identifiant de contact ; certains outils peuvent l’inférer comme numérique si non forcé en texte.
+travel_projects,synthetic_email,text,Adresse e-mail synthétique du demandeur.,Donnée synthétique uniquement ; ne pas analyser comme base de délivrabilité réelle.
+travel_projects,payment_status,text,Dernier état de paiement connu au niveau du dossier.,Doit être croisé avec les événements si l’on veut reconstruire la séquence.
+travel_projects,document_status,text,Dernier état documentaire connu au niveau du dossier.,Tous les services n’impliquent pas le même niveau de complétude documentaire.
+travel_projects,appointment_status,text,Dernier état de rendez-vous connu.,Peut diverger d’un historique événementiel si l’on ignore la temporalité.
+travel_projects,current_status,text,Statut synthétique courant du dossier.,Champ de synthèse ; ne remplace pas une reconstruction fine du funnel.
+appointments,appointment_id,text,Identifiant technique synthétique du rendez-vous.,Une seule ligne par rendez-vous dans la table appointments.
+appointments,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+appointments,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+appointments,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+appointments,country_code,text,Code pays de l’instance opérationnelle.,Moins granulaire que center_code ; à utiliser pour vues macro.
+appointments,appointment_ts,datetime,Horodatage du rendez-vous associé.,Peut être vide ou historisé différemment selon les vraies sources ; ici simplifié.
+appointments,appointment_date,date,Date calendaire du rendez-vous.,Redondant avec appointment_ts mais pratique pour agrégation journalière.
+appointments,appointment_status,text,Dernier état de rendez-vous connu.,Peut diverger d’un historique événementiel si l’on ignore la temporalité.
+appointments,rescheduled_flag,boolean,Indique qu’un rendez-vous a été replanifié.,À lire avec reschedule_count et appointment_status.
+appointments,reschedule_count,integer,Nombre de replanifications du rendez-vous.,Reste nul quand il n’y a pas de replanification.
+appointments,no_show_flag,boolean,Indique un no-show sur le rendez-vous.,"À interpréter avec appointment_status et, si besoin, les tâches associées."
+appointments,service_primary,text,Service ou package principal sélectionné.,N’exclut pas des options additionnelles vendues plus tard.
+appointments,group_size,integer,Taille du groupe de demande liée au dossier ou au rendez-vous.,Une taille >1 ne signifie pas forcément une décision CRM commune à tout le groupe.
+appointments,days_from_booking_to_appointment,integer,Nombre de jours entre réservation et rendez-vous.,"Bon proxy de fenêtre d’activation, pas de causalité."
+erp_events,event_id,text,Identifiant technique de l’événement.,Granularité événementielle ; plusieurs événements possibles pour un même dossier.
+erp_events,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+erp_events,event_ts,datetime,Horodatage de l’événement.,Doit être complété par event_latency_minutes pour raisonner orchestration.
+erp_events,event_date,date,Date calendaire de l’événement.,Redondant avec event_ts mais utile pour analyses par jour.
+erp_events,event_source,text,Système ou source d’origine de l’événement.,"Mélange portail, ERP et signaux contact center."
+erp_events,event_name,text,Nom de l’événement métier / technique.,Granularité hétérogène entre événements purement système et événements métier.
+erp_events,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+erp_events,country_code,text,Code pays de l’instance opérationnelle.,Moins granulaire que center_code ; à utiliser pour vues macro.
+erp_events,visa_type,text,Type de visa synthétique associé au dossier ou à l’événement.,Taxonomie simplifiée pour le test.
+erp_events,service_primary,text,Service ou package principal sélectionné.,N’exclut pas des options additionnelles vendues plus tard.
+erp_events,document_status_after,text,État documentaire après événement.,Tous les événements n’alimentent pas ce champ.
+erp_events,payment_status_after,text,État paiement après événement.,Tous les événements n’alimentent pas ce champ.
+erp_events,appointment_status_after,text,État rendez-vous après événement.,À interpréter dans l’ordre des événements.
+erp_events,trigger_reason_code,text,Code raison ayant déclenché un événement ou un besoin CRM.,Pas renseigné sur toutes les lignes.
+erp_events,value_eur,decimal,"Montant en euros associé à l’événement, quand pertinent.",Renseigné uniquement sur certains événements financiers.
+erp_events,event_latency_minutes,integer,Latence estimée avant disponibilité de l’événement pour l’orchestration/reporting.,Mélange quasi temps réel et batch pour refléter des limites d’orchestration.
+erp_events,record_quality_flag,boolean,Indicateur qualité/fiabilité de la ligne événementielle.,Certaines lignes sont volontairement marquées DUPLICATE_RISK ou équivalent.
+erp_events,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+erp_events,visa_file_reference,text,Référence synthétique du dossier visa au format métier.,Un seul visa file par TravelProject dans ce pack synthétique.
+campaign_view,campaign_row_id,text,Identifiant technique de la ligne de campagne / orchestration.,Un même dossier peut avoir plusieurs lignes de campagne.
+campaign_view,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+campaign_view,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+campaign_view,campaign_name,text,Nom de la campagne ou famille d’activation CRM.,Une même campagne peut exister sur plusieurs canaux.
+campaign_view,trigger_name,text,Nom du déclencheur CRM.,Le déclencheur ne prouve pas à lui seul la pertinence du contact.
+campaign_view,trigger_ts,datetime,Horodatage du déclencheur CRM.,À comparer à planned_contact_ts pour analyser délai d’orchestration.
+campaign_view,planned_contact_ts,datetime,Horodatage planifié du contact CRM.,"Planifié, pas forcément exécuté."
+campaign_view,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+campaign_view,country_code,text,Code pays de l’instance opérationnelle.,Moins granulaire que center_code ; à utiliser pour vues macro.
+campaign_view,priority_score,integer,Score synthétique de priorité CRM.,Score synthétique utile pour priorisation mais non explicatif à lui seul.
+campaign_view,planned_channel,text,Canal prévu pour l’activation.,"Canal planifié, pas forcément le canal effectivement exécuté dans la vraie vie."
+campaign_view,planned_agent_id,text,Identifiant de l’agent planifié pour le contact.,Peut être vide ou différent de l’agent finalement exécutant dans un système réel ; ici vue planifiée.
+campaign_view,execution_status,text,Statut d’exécution de la ligne de campagne.,"Peut refléter suppression, expiration ou annulation anti-duplication."
+campaign_view,suppression_reason,text,"Motif de suppression du contact, si renseigné.","Colonne entièrement vide dans ce pack, conservée pour réalisme du modèle."
+campaign_view,cancellation_reason,text,"Motif d’annulation de la ligne de campagne, si renseigné.","Colonne entièrement vide dans ce pack, conservée pour réalisme du modèle."
+campaign_view,dedicated_agent_preferred_flag,boolean,Indique qu’un agent dédié est préférable pour le contact.,"Préférence opérationnelle, pas contrainte systématique absolue."
+campaign_view,same_agent_required_flag,boolean,Indique qu’une continuité même agent est souhaitée / requise.,"Très pertinent pour continuité premium / assisted, pas pour tous les flux."
+campaign_view,contact_cap_window_7d,integer,Nombre de contacts déjà comptés dans la fenêtre glissante de 7 jours.,Expose une pression de contact potentielle ; ne distingue pas la qualité des contacts.
+phone_calls,call_id,text,Identifiant synthétique de l’appel.,Plusieurs appels peuvent exister pour un même dossier.
+phone_calls,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+phone_calls,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+phone_calls,call_ts,datetime,Horodatage de l’appel.,À utiliser avec direction et campaign_name pour reconstituer le contexte.
+phone_calls,direction,text,Sens de l’appel (entrant / sortant).,À utiliser avec queue_name et campaign_name pour distinguer inbound et outbound.
+phone_calls,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+phone_calls,agent_id,text,Identifiant synthétique de l’agent.,À croiser avec la table agents pour la langue ou l’équipe.
+phone_calls,campaign_name,text,Nom de la campagne ou famille d’activation CRM.,Une même campagne peut exister sur plusieurs canaux.
+phone_calls,queue_name,text,File ou équipe téléphonique ayant traité l’appel.,Une file ne correspond pas toujours à une seule intention métier.
+phone_calls,call_outcome,text,Résultat principal de l’appel.,Le vocabulaire inbound et outbound n’a pas exactement le même sens.
+phone_calls,talk_seconds,integer,Durée de conversation en secondes.,Ne mesure pas à lui seul la qualité ou l’efficacité de l’échange.
+phone_calls,hold_seconds,integer,Durée de mise en attente en secondes.,"Peut refléter attente, recherche d’info ou process complexe."
+phone_calls,acw_seconds,integer,Temps after-call work en secondes.,"Peut traduire complexité, qualité de notes ou surcharge."
+phone_calls,reason_code,text,Motif opérationnel principal de l’appel.,Peut refléter la raison codée par l’agent plutôt que la racine du problème.
+phone_calls,detected_trigger,text,Déclencheur détecté pendant l’interaction.,Signal utile mais pas toujours équivalent au vrai besoin client.
+phone_calls,offer_displayed_flag,boolean,Indique si une offre / NBA a été affichée pendant l’appel.,Affichage d’offre ≠ proposition effective.
+phone_calls,offer_proposed_flag,boolean,Indique si l’agent a explicitement proposé l’offre.,Sous-ensemble logique des cas où une offre a été affichée.
+phone_calls,offer_code,text,Code de l’offre / option proposée.,Certaines offres n’apparaissent que sur une petite partie des interactions.
+phone_calls,offer_accepted_flag,boolean,Indique si l’offre a été acceptée pendant l’appel.,Acceptation pendant l’appel ≠ revenu effectivement encaissé.
+phone_calls,same_agent_as_previous_flag,boolean,Indique si le même agent que l’interaction précédente a traité l’appel.,Utile pour continuité perçue mais incomplet sans historique complet.
+phone_calls,dedicated_agent_match_flag,boolean,Indique si l’agent correspond à l’agent dédié attendu.,Ne s’applique qu’aux cas où un agent dédié est pertinent.
+phone_calls,notes_written_flag,boolean,Indique si des notes ont été saisies après l’appel.,"Binaire simplifié, sans mesure de qualité des notes."
+phone_calls,sentiment_score,decimal,Score synthétique de sentiment de l’échange.,"Score synthétique, non calibré comme un vrai modèle NLP de production."
+phone_calls,contact_policy_breach_flag,boolean,Indique un dépassement de politique de contact ou une anomalie de pression.,Très faible fréquence par design ; utile surtout comme signal d’alerte.
+phone_calls,linked_ticket_id,text,"Identifiant du ticket lié à l’appel, lorsqu’il existe.",Colonne vide dans ce pack ; conservée pour refléter un schéma cible de rapprochement appels/tickets.
+phone_calls,missed_opportunity_flag,boolean,Heuristique signalant une opportunité commerciale non saisie.,Heuristique de coaching ; à manier avec prudence.
+liveagent_tickets,ticket_id,text,Identifiant synthétique du ticket LiveAgent.,Plusieurs tickets peuvent exister pour un même dossier.
+liveagent_tickets,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+liveagent_tickets,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+liveagent_tickets,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+liveagent_tickets,created_ts,datetime,Horodatage de création de l’objet.,Présent dans plusieurs tables avec sens légèrement différent selon l’objet.
+liveagent_tickets,channel,text,Canal d’entrée du ticket.,Ne dit pas si le problème vient du canal ou du processus amont.
+liveagent_tickets,department,text,Département ou file LiveAgent traitant le ticket.,Utile pour la charge support ; pas suffisant pour expliquer seul les délais.
+liveagent_tickets,language_used,text,Langue utilisée pendant l’interaction support.,Peut différer de la langue préférée du dossier.
+liveagent_tickets,topic,text,Thème principal du ticket.,"Niveau d’agrégation utile pour le diagnostic, mais parfois trop large."
+liveagent_tickets,subtopic,text,Sous-thème détaillé du ticket.,"Plus exploitable pour la racine du problème, au prix d’un volume plus fragmenté."
+liveagent_tickets,first_response_sla_minutes,integer,"Cible SLA de première réponse, en minutes.",Varie selon le type de ticket / file.
+liveagent_tickets,first_response_actual_minutes,integer,"Temps réel de première réponse, en minutes.",À lire avec la cible SLA correspondante.
+liveagent_tickets,first_response_met_flag,boolean,Indique si la cible SLA de première réponse a été respectée.,"Binaire pratique, mais masque l’ampleur du dépassement."
+liveagent_tickets,resolved_flag,boolean,Indique si le ticket a été résolu.,Résolution déclarative ; n’implique pas forcément satisfaction.
+liveagent_tickets,reopened_flag,boolean,Indique si le ticket a été rouvert après résolution.,"Peut servir de proxy de qualité de résolution, sans en être la preuve."
+liveagent_tickets,csat_score,decimal,Score CSAT synthétique de l’interaction ou du ticket.,Certaines valeurs peuvent manquer ; score synthétique utile pour comparaison relative seulement.
+liveagent_tickets,created_from_callback_link_flag,boolean,Indique si le ticket a été créé depuis un lien de callback.,"Utile pour relier CRM / call-back / support, mais pas exhaustif."
+liveagent_tickets,linked_call_id,text,"Identifiant de l’appel lié au ticket, lorsqu’il existe.",Colonne vide dans ce pack ; gardée pour réalisme de schéma.
+liveagent_tickets,partner_account_id,text,"Identifiant du compte partenaire / apporteur, si applicable.",Présence partielle selon le canal et le modèle commercial.
+task_report_lines,task_id,text,Identifiant synthétique de la tâche de suivi.,Plusieurs tâches peuvent exister pour un même dossier.
+task_report_lines,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+task_report_lines,source_type,text,Type d’objet source ayant créé la tâche.,À combiner avec source_id pour reconstruire l’origine.
+task_report_lines,source_id,text,Identifiant de la source amont liée à la tâche.,Doit être interprété avec source_type.
+task_report_lines,task_type,text,Type de tâche de suivi.,Certaines tâches reflètent une logique de process plutôt qu’un besoin client direct.
+task_report_lines,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+task_report_lines,assigned_agent_id,text,Identifiant de l’agent assigné à la tâche.,Rejoint agents.agent_id pour analyser charge et ownership.
+task_report_lines,created_ts,datetime,Horodatage de création de l’objet.,Présent dans plusieurs tables avec sens légèrement différent selon l’objet.
+task_report_lines,due_ts,datetime,Horodatage d’échéance de la tâche.,Permet de raisonner backlog et SLA internes.
+task_report_lines,completed_ts,datetime,Horodatage de clôture de la tâche.,Colonne vide dans ce pack ; conservée pour réalisme du schéma.
+task_report_lines,task_status,text,Statut courant de la tâche.,"Une tâche ouverte peut indiquer backlog, dépendance ou simple attente."
+task_report_lines,task_resolution,text,"Résolution / issue de la tâche, si renseignée.",Colonne vide dans ce pack ; gardée pour réalisme du modèle cible.
+task_report_lines,sla_bucket,text,Classe de délai / SLA synthétique.,Bucket synthétique ; ne remplace pas un calcul fin sur timestamps.
+update_request_lines,update_request_line_id,text,Identifiant synthétique de la ligne de demande de mise à jour / upsell.,Une même proposition commerciale peut générer plusieurs états aval dans la vraie vie ; ici la ligne est simplifiée.
+update_request_lines,travel_project_uid,text,Identifiant technique synthétique du dossier au niveau TravelProject.,Clé de jointure principale du pack ; stable entre tables.
+update_request_lines,travel_project_reference,text,"Référence dossier synthétique lisible, dérivée du TravelProject.",Peut être montré au candidat ; valeur synthétique non réelle.
+update_request_lines,created_ts,datetime,Horodatage de création de l’objet.,Présent dans plusieurs tables avec sens légèrement différent selon l’objet.
+update_request_lines,source_call_id,text,Identifiant de l’appel source à l’origine de la proposition.,Jointure logique vers phone_calls quand la proposition vient d’un appel.
+update_request_lines,offer_code,text,Code de l’offre / option proposée.,Certaines offres n’apparaissent que sur une petite partie des interactions.
+update_request_lines,offered_flag,boolean,Indique qu’une offre a été proposée dans la ligne de write-back.,Peut être à 1 même si la conversion finale n’a pas eu lieu.
+update_request_lines,accepted_flag,boolean,Indique que l’offre a été acceptée.,Acceptation distincte du paiement complété ou du write-back abouti.
+update_request_lines,payment_link_sent_flag,boolean,Indique qu’un lien de paiement a été envoyé.,Envoi du lien ≠ clic ni paiement.
+update_request_lines,payment_completed_flag,boolean,Indique que le paiement a été finalisé.,À distinguer du write-back effectivement confirmé.
+update_request_lines,revenue_eur,decimal,Revenu en euros associé à la proposition / upgrade.,"Montant synthétique ; utile pour arbitrage relatif, pas pour modélisation financière réelle."
+update_request_lines,writeback_status,text,État du write-back vers les systèmes aval.,Des statuts QUEUED/RETRY sont volontairement présents pour tester le raisonnement système.
+update_request_lines,attribution_campaign_name,text,Campagne à laquelle la conversion / proposition est attribuée.,Ne doit pas être confondu avec une preuve d’incrémentalité.
+agents,agent_id,text,Identifiant synthétique de l’agent.,À croiser avec la table agents pour la langue ou l’équipe.
+agents,center_code,text,Code centre / site opérationnel.,Permet des analyses par site ; attention aux comparaisons si volumes différents.
+agents,team,text,Équipe de rattachement de l’agent.,Modèle d’équipe simplifié pour le test.
+agents,language_profile,text,Profil linguistique de l’agent.,"Profil déclaré, pas mesure de maîtrise effective."
+agents,hire_cohort,text,Cohorte d’ancienneté / vague de recrutement de l’agent.,Proxy d’ancienneté ; ne remplace pas un historique RH détaillé.
+agents,is_supervisor,boolean,"Indique si l’agent a un rôle de supervision (1 = oui, 0 = non).",Binaire simplifié ; ne reflète pas tous les rôles d’encadrement ou de back-up team lead.
+agents,active_flag,boolean,"Indique si l’agent est actif dans le roster synthétique (1 = oui, 0 = non).","Photo synthétique de roster, pas un historique RH."
