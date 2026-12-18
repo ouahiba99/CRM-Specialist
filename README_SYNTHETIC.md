@@ -1,27 +1,27 @@
-# CAPAGO — Pack de données synthétiques pour l’évaluation CRM Specialist
+# CAPAGO — Synthetic data pack for CRM Specialist assessment
 
-Ce pack est **synthétique**. Il a été construit pour reproduire des objets métier, des flux de parcours candidat et des cas d’usage CRM / centre de contact proches de l’environnement CAPAGO. Il ne correspond pas à des résultats de production.
+This pack is **synthetic**. It was built to reproduce business objects, applicant journey flows, and CRM / contact-centre use cases close to the CAPAGO environment. It does **not** correspond to production results.
 
 ## Source data
 
-Les fichiers CSV à la racine constituent le jeu de données fourni. `data_dictionary.csv` décrit les champs. Les grains diffèrent selon les tables : dossier, rendez-vous, événement, ligne de campagne, appel, ticket, tâche ou ligne de demande de mise à jour. Utiliser `travel_project_uid` pour les rapprochements au niveau dossier et ne pas additionner les volumes issus de grains différents.
+CSV files at the repository root are the provided dataset. `data_dictionary.csv` describes the fields. Grains differ by table (dossier, appointment, event, campaign line, call, ticket, task, update line). Use `travel_project_uid` for dossier-level joins. Do not sum volumes from different grains.
 
-## Candidate deliverables
+## Final submission (18 December 2026)
 
-Les livrables finaux corrigés sont préparés dans le cadre de la conversation ChatGPT :
-- Executive assessment note — PDF (3 pages, below the 6-page limit)
-- Calculation appendix — Excel workbook with formulas, denominators, campaign mix, event-quality and governance screening
-- Methodological note — PDF
-- Question-by-question explanations — supplementary PDF
+| File | Description |
+|------|-------------|
+| `deliverables/Ahmid_CRM_Assessment_Note.pdf` | Executive note, 3 pages (under 6-page limit) |
+| `deliverables/Ahmid_CRM_Assessment_Appendix.xlsx` | Calculation workbook (formulas, denominators, campaign mix, segments, ERP quality) |
+| `deliverables/Ahmid_CRM_Methodological_Note.pdf` | Methodological note |
 
-The final note supersedes the earlier Markdown draft in `deliverables/Ahmid_CRM_Assessment_Note.md`. The earlier no-show-first recommendation and 15–20% no-show assumption were withdrawn: the final analysis prioritizes initiated-payment completion and document submission, and explicitly cautions that the raw no-show ratio is not a mature cohort rate.
+**Priorities in the final note:** (1) payment completion, (2) document submission. No-show is secondary. Low-priority `COURTESY_CALL` on already attended files should be reduced. Request to Data/Product/Ops: timestamped consent table + campaign→outcome join key.
 
-The attached files are the submission versions. The Markdown files remain working/supporting notes and should not be sent in place of the requested PDF/XLSX formats.
+Markdown files under `deliverables/` are working/supporting notes only — do not send them instead of the PDF/XLSX package.
 
 ## Evidence discipline
 
-- **{FACT}**: directly observed in the supplied synthetic data.
-- **{ASSUMP}**: scenario arithmetic, not a forecast.
-- **{HYP}**: a proposition to validate in a pilot.
+- **{FACT}**: directly observed in the supplied synthetic data  
+- **{ASSUMP}**: scenario arithmetic, not a forecast  
+- **{HYP}**: proposition to validate in a pilot  
 
 No external or production CAPAGO data was used.
