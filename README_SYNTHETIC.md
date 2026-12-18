@@ -110,7 +110,6 @@ Le document d’évaluation précise :
 
 Le fichier `data_dictionary.csv` doit être utilisé comme référence de lecture des colonnes.
 
-
 ## 8. Candidate assessment deliverables
 
 The candidate's written analysis and supporting materials are available in `deliverables/`:
@@ -118,5 +117,8 @@ The candidate's written analysis and supporting materials are available in `deli
 - [CRM Assessment Note](deliverables/Ahmid_CRM_Assessment_Note.md)
 - [Calculation Appendix](deliverables/Ahmid_CRM_Assessment_Appendix.md)
 - [Methodological Note](deliverables/Ahmid_CRM_Methodological_Note.md)
+- [Question-by-question explanations](deliverables/Question_by_Question_Explanations.md)
 
-These documents are candidate-authored analysis of the synthetic dataset; assumptions and hypotheses are identified in the note.
+The PowerPoint presentation is provided as a separate downloadable file in the ChatGPT conversation. The detailed explanations reconcile the recommendations against the cross-table audit and distinguish observed facts from assumptions and hypotheses.
+
+These documents are candidate-authored analysis of the synthetic dataset; they are not production performance claims.
